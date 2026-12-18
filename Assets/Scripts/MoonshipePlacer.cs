@@ -9,7 +9,7 @@ public class MoonshinePlacer : TimedObjectPlacer
         MaximumSecondsToWait = GameParameters.MoonshineMaximumSecondsToWait;
     }
 
-    public void Place()
+    protected override void Place()
     {
         Instantiate(TimedObjectPrefab, SpawnTools.RandomTopOfScreenLocationWorldSpace(), Quaternion.identity);
     }

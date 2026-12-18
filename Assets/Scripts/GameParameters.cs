@@ -2,8 +2,12 @@ using UnityEngine;
 
  public static class GameParameters //: MonoBehaviour is not a static class, so not possible
  {
+     public static int GameDurationInSeconds = 5; 
+     
      public static float CorgiMoveSpeed = 6f;
      public static float CorgiDrunkSeconds = 4f;
+     public static int CorgiMinimumRandomMoveLength = 60;
+     public static int CorgiMaximumRandomMoveLength = 240;
      
      public static float PoopSecondsOnScreen = 4f;
      

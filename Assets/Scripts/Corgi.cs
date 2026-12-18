@@ -9,6 +9,8 @@ public class Corgi : MonoBehaviour
     private bool isDrunk = false;
     private bool isPlastered = false;
     private SpriteRenderer corgiSpriteRenderer;
+    private int randomMoveCounter;
+    private int lastRandomDirection;
 
     public void Awake()
     {
@@ -25,7 +27,16 @@ public class Corgi : MonoBehaviour
 
     private void MoveRandomly()
     {
-        int direction = Random.Range(0, 4);
+
+        int direction = lastRandomDirection;
+        
+        if (randomMoveCounter == 0)
+        {
+            direction = Random.Range(0, 4);
+            int lastRandomDirection = direction;
+            randomMoveCounter = Random.Range(GameParameters.CorgiMinimumRandomMoveLength, GameParameters.CorgiMaximumRandomMoveLength);
+        }
+
         switch (direction)
         {
             case 0:
@@ -41,8 +52,14 @@ public class Corgi : MonoBehaviour
                 Move(new Vector2(0, -1));
                 break;
         }
+        randomMoveCounter--;
     }
 
+    public void MoveManually(Vector2 direction)
+    {
+        if (isPlastered) return;
+        Move(direction);
+    }
 
     public void Move(Vector2 direction)
     {
@@ -78,7 +95,7 @@ public class Corgi : MonoBehaviour
             GetDrunk();
         }
 
-        if (other.gameObject.CompareTag("pill"))
+        if (other.gameObject.CompareTag("Pill"))
         {
             SoberUp();
             Destroy(other.gameObject);
@@ -88,11 +105,18 @@ public class Corgi : MonoBehaviour
         {
             ScorePoint();
         }
+
+        if (other.gameObject.CompareTag("Moonshine"))
+        {
+            Destroy(other.gameObject);
+            GetPlastered();
+        }
     }
 
     private void ScorePoint()
     {
-        print("Score Point");
+        ScoreKeeper.AddPoint();
+        print("Score is:" + ScoreKeeper.score);
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -111,7 +135,8 @@ public class Corgi : MonoBehaviour
 
         if (other.gameObject.CompareTag("Bone"))
         {
-            
+            Destroy(other.gameObject);
+            ScorePoint();
         }
     }
 
