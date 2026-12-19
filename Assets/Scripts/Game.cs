@@ -6,19 +6,35 @@ public class Game : MonoBehaviour
     public GameTimer GameTimer;
     public UI UI;
 
-    public void Update()
+    private bool isGameRunning = false;
+
+    public void Start()
     {
-        
+        UI.HideGameOverScreen();
+        UI.ShowStartScreen();
     }
 
-    public void OnStartButtonClicked()
+    public void Update()
     {
-        GameTimer.StartTimer(GameParameters.GameDurationInSeconds, OnTimerFinished);
+        if(isGameRunning) UI.ShowTime();
     }
 
     public void OnTimerFinished()
     {
-        print("game over");
+        UI.ShowTime();
+        isGameRunning = false;
+        UI.ShowGameOverScreen();
+    }
+
+    public void OnPlayButtonClicked()
+    {
+        isGameRunning = true;
+        UI.HideStartScreen();
+        GameTimer.StartTimer(GameParameters.GameDurationInSeconds, OnTimerFinished);
     }
     
+    public void OnPlayAgainButtonClicked()
+    {
+        isGameRunning = false;
+    }
 }
