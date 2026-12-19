@@ -11,6 +11,7 @@ public class Corgi : MonoBehaviour
     private SpriteRenderer corgiSpriteRenderer;
     private int randomMoveCounter;
     private int lastRandomDirection;
+    public UI UI;
 
     public void Awake()
     {
@@ -116,7 +117,7 @@ public class Corgi : MonoBehaviour
     private void ScorePoint()
     {
         ScoreKeeper.AddPoint();
-        print("Score is:" + ScoreKeeper.score);
+        UI.SetScoreText(ScoreKeeper.GetScore());
     }
 
     public void OnTriggerEnter2D(Collider2D other)
