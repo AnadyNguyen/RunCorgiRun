@@ -2,7 +2,7 @@ using UnityEngine;
 
  public static class GameParameters //: MonoBehaviour is not a static class, so not possible
  {
-     public static int GameDurationInSeconds = 5f; 
+     public static int GameDurationInSeconds = 10; 
      
      public static float CorgiMoveSpeed = 6f;
      public static float CorgiDrunkSeconds = 4f;

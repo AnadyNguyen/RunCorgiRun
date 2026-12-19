@@ -5,6 +5,11 @@ public class Game : MonoBehaviour
 {
     public GameTimer GameTimer;
     public UI UI;
+    public BeerPlacer BeerPlacer;
+    public BonePlacer BonePlacer;
+    public MoonshinePlacer MoonshinePlacer;
+    public PillPlacer PillPlacer;
+    public Corgi Corgi;
 
     private bool isGameRunning = false;
 
@@ -19,22 +24,55 @@ public class Game : MonoBehaviour
         if(isGameRunning) UI.ShowTime();
     }
 
+    public bool IsPlaying()
+    { 
+        return isGameRunning;
+    }
+
     public void OnTimerFinished()
     {
         UI.ShowTime();
         isGameRunning = false;
         UI.ShowGameOverScreen();
+        StopPlacers();
     }
 
     public void OnPlayButtonClicked()
     {
-        isGameRunning = true;
         UI.HideStartScreen();
-        GameTimer.StartTimer(GameParameters.GameDurationInSeconds, OnTimerFinished);
+        InitializeGame();
     }
     
     public void OnPlayAgainButtonClicked()
     {
-        isGameRunning = false;
+        UI.HideGameOverScreen();
+        InitializeGame();
+    }
+
+    private void StartPlacers()
+    {
+        BeerPlacer.StartPlacing();
+        BonePlacer.StartPlacing();
+        MoonshinePlacer.StartPlacing();
+        PillPlacer.StartPlacing();
+    }
+    
+    private void StopPlacers()
+    {
+        BeerPlacer.StopPlacing();
+        BonePlacer.StopPlacing();
+        MoonshinePlacer.StopPlacing();
+        PillPlacer.StopPlacing();
+    }
+
+
+    public void InitializeGame()
+    {
+        isGameRunning = true;
+        GameTimer.StartTimer(GameParameters.GameDurationInSeconds, OnTimerFinished);
+        StartPlacers();
+        ScoreKeeper.ResetScore();
+        UI.ResetScore();
+        Corgi.Reset();
     }
 }

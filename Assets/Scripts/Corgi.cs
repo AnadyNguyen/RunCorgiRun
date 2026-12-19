@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Corgi : MonoBehaviour
 {
@@ -12,6 +14,7 @@ public class Corgi : MonoBehaviour
     private int randomMoveCounter;
     private int lastRandomDirection;
     public UI UI;
+    public Game Game;
 
     public void Awake()
     {
@@ -24,6 +27,15 @@ public class Corgi : MonoBehaviour
         {
             MoveRandomly();
         }
+    }
+
+    public void Reset()
+    {
+        isPlastered = false;
+        isDrunk = false;
+        ChangeToSoberSprite();
+        corgiSpriteRenderer.flipX = false;
+        transform.position = new Vector3(0,0,0);
     }
 
     private void MoveRandomly()
@@ -58,6 +70,7 @@ public class Corgi : MonoBehaviour
 
     public void MoveManually(Vector2 direction)
     {
+        if (!Game.IsPlaying()) return;
         if (isPlastered) return;
         Move(direction);
     }
