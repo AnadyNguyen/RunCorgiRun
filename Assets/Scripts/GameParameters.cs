@@ -14,14 +14,19 @@ using UnityEngine;
      public static float BeerSecondsOnScreen = 7f;
      public static float BeerMinimumSecondsToWait = 1f;
      public static float BeerMaximumSecondsToWait = 3f;
+     public static float BeerPulseAmount = 0.4f;
+     public static float BeerPulseSpeed = 5f;
      
      public static float BoneSecondsOnScreen = 3f;
      public static float BoneMinimumSecondsToWait = .1f;
      public static float BoneMaximumSecondsToWait = .5f;
+     public static float BoneWaggleAngle = 45f;
+     public static float BoneWaggleSpeed = 1f;
      
      public static float PillSecondsOnScreen = 5f;
      public static float PillMinimumSecondsToWait = 3f;
      public static float PillMaximumSecondsToWait = 6f;
+     public static float PillSpinDegreesPerSecond = 360f;
      
      public static float WaterBowlSecondsOnScreen = 0.5f;
      public static float WaterMinimumSecondsToWait = 3f;
