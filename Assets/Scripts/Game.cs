@@ -10,6 +10,7 @@ public class Game : MonoBehaviour
     public MoonshinePlacer MoonshinePlacer;
     public PillPlacer PillPlacer;
     public Corgi Corgi;
+    public Music Music;
 
     private bool isGameRunning = false;
 
@@ -17,6 +18,7 @@ public class Game : MonoBehaviour
     {
         UI.HideGameOverScreen();
         UI.ShowStartScreen();
+        Music.PlayMenuMusic();
     }
 
     public void Update()
@@ -35,6 +37,7 @@ public class Game : MonoBehaviour
         isGameRunning = false;
         UI.ShowGameOverScreen();
         StopPlacers();
+        Music.PlayMenuMusic();
     }
 
     public void OnPlayButtonClicked()
@@ -74,5 +77,6 @@ public class Game : MonoBehaviour
         ScoreKeeper.ResetScore();
         UI.ResetScore();
         Corgi.Reset();
+        Music.PlayGameMusic();
     }
 }
