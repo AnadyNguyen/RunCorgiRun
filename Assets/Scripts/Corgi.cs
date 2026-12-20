@@ -15,6 +15,7 @@ public class Corgi : MonoBehaviour
     private int lastRandomDirection;
     public UI UI;
     public Game Game;
+    public Sounds Sounds;
 
     public void Awake()
     {
@@ -123,6 +124,7 @@ public class Corgi : MonoBehaviour
         if (other.gameObject.CompareTag("Moonshine"))
         {
             Destroy(other.gameObject);
+            Sounds.PlayMoonshineSound();
             GetPlastered();
         }
     }
@@ -138,18 +140,21 @@ public class Corgi : MonoBehaviour
         if (other.gameObject.CompareTag("Beer"))
         {
             Destroy(other.gameObject);
+            Sounds.PlayBeerSound();
             GetDrunk();
         }
         
         if (other.gameObject.CompareTag("Pill"))
         {
             Destroy(other.gameObject);
+            Sounds.PlayPillSound();
             SoberUp();
         }
 
         if (other.gameObject.CompareTag("Bone"))
         {
             Destroy(other.gameObject);
+            Sounds.PlayBoneSound();
             ScorePoint();
         }
     }

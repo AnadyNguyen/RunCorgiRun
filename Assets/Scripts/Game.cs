@@ -11,7 +11,8 @@ public class Game : MonoBehaviour
     public PillPlacer PillPlacer;
     public Corgi Corgi;
     public Music Music;
-
+    public Sounds Sounds;
+    
     private bool isGameRunning = false;
 
     public void Start()
@@ -43,12 +44,14 @@ public class Game : MonoBehaviour
     public void OnPlayButtonClicked()
     {
         UI.HideStartScreen();
+        Sounds.PlayPoopSound();
         InitializeGame();
     }
     
     public void OnPlayAgainButtonClicked()
     {
         UI.HideGameOverScreen();
+        Sounds.PlayPoopSound();
         InitializeGame();
     }
 
